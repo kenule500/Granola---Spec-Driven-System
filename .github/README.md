@@ -194,7 +194,7 @@ Save the GitHub Actions workflow to:
 .github/workflows/specflow-governance.yml
 ```
 
-### 7. Create `package.json` and install dependencies
+### 7. Create `package.json` or add and install dependencies
 
 At the project root, create `package.json`:
 
@@ -293,5 +293,5 @@ Simply convert the agent Markdown definitions to the tool’s native format (e.g
 
 ## License
 
-MIT
+NWISOFT
 ```
