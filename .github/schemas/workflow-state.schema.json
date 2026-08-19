@@ -1,0 +1,62 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://specflow.dev/schemas/workflow-state.schema.json",
+  "title": "Workflow State",
+  "type": "object",
+  "properties": {
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+          "phase": { "enum": ["backlog", "ongoing", "completed", "blocked"] },
+          "currentStep": {
+            "enum": ["specification", "planning", "implementation", "review"]
+          },
+          "gates": {
+            "type": "object",
+            "properties": {
+              "specification": { "enum": ["pending", "approved", "rejected"] },
+              "planning": { "enum": ["pending", "approved", "rejected"] },
+              "implementation": { "enum": ["pending", "in_progress", "approved", "rejected"] },
+              "review": { "enum": ["pending", "approved", "rejected"] }
+            },
+            "required": ["specification", "planning", "implementation", "review"],
+            "additionalProperties": false
+          },
+          "artifacts": {
+            "type": "object",
+            "properties": {
+              "spec.md": { "type": "string" },
+              "spec.json": { "type": "string" },
+              "plan.md": { "type": "string" },
+              "plan.json": { "type": "string" },
+              "tasks.md": { "type": "string" },
+              "tasks.json": { "type": "string" },
+              "traceability.md": { "type": "string" },
+              "traceability.json": { "type": "string" }
+            },
+            "additionalProperties": false
+          },
+          "history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "event": { "type": "string" },
+                "timestamp": { "type": "string", "format": "date-time" }
+              },
+              "required": ["event", "timestamp"],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": ["name", "phase", "currentStep", "gates"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["features"],
+  "additionalProperties": false
+}

@@ -1,0 +1,43 @@
+name: SpecFlow Governance Validation
+
+# Trigger on PRs to main, but only if OpenSpec files or the validator script change.
+# This saves CI minutes while ensuring strict governance on spec-related changes.
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.openspec/**'
+      - '.github/scripts/validate-governance.js'
+      - 'package.json' # In case ajv or openspec dependencies are updated
+
+jobs:
+  validate-governance:
+    name: Validate OpenSpec & Governance
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
+
+      - name: Install Dependencies
+        # Installs both 'ajv' and '@fission-ai/openspec' if they are in package.json devDependencies.
+        # This is faster and more reliable than global installs in CI.
+        run: npm ci
+
+      - name: Run OpenSpec Native Validation
+        # Uses npx to ensure we run the exact version specified in package.json
+        run: npx @fission-ai/openspec validate
+
+      - name: Run Custom Governance Validator
+        run: node .github/scripts/validate-governance.js
+        
+      - name: Success Message
+        if: success()
+        run: echo "✅ All OpenSpec Markdown and Governance JSON files are valid and aligned!"
