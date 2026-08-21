@@ -7,7 +7,7 @@ on:
     branches:
       - main
     paths:
-      - '.openspec/**'
+      - 'openspec/**'
       - '.github/scripts/validate-governance.js'
       - 'package.json' # In case ajv or openspec dependencies are updated
 

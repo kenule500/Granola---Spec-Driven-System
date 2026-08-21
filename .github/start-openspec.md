@@ -15,25 +15,25 @@ npx @fission-ai/openspec init
 
 ---
 
-## 2. Create the missing `.openspec/` governance folders
+## 2. Create the missing `openspec/` governance folders
 
 Run:
 ```bash
-mkdir -p .openspec/schemas \
-         .openspec/specs/backlog \
-         .openspec/specs/ongoing \
-         .openspec/specs/completed \
-         .openspec/governance \
-         .openspec/context \
-         .openspec/security \
-         .openspec/performance
+mkdir -p openspec/schemas \
+         openspec/specs/backlog \
+         openspec/specs/ongoing \
+         openspec/specs/completed \
+         openspec/governance \
+         openspec/context \
+         openspec/security \
+         openspec/performance
 ```
 
 ---
 
-## 3. Move your Schemas to `.openspec/schemas/`
+## 3. Move your Schemas to `openspec/schemas/`
 
-**Drag these 5 files from `.github/schemas/` to `.openspec/schemas/`:**
+**Drag these 5 files from `.github/schemas/` to `openspec/schemas/`:**
 - `spec.schema.json`
 - `plan.schema.json`
 - `tasks.schema.json`
@@ -46,7 +46,7 @@ Then delete the empty `.github/schemas/` folder.
 
 ## 4. Create initial `workflow-state.json`
 
-Create `.openspec/workflow-state.json` with:
+Create `openspec/workflow-state.json` with:
 ```json
 {
   "features": []
@@ -55,7 +55,7 @@ Create `.openspec/workflow-state.json` with:
 
 Or via terminal:
 ```bash
-echo '{ "features": [] }' > .openspec/workflow-state.json
+echo '{ "features": [] }' > openspec/workflow-state.json
 ```
 
 ---

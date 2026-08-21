@@ -42,7 +42,7 @@ This system wraps OpenSpec with those controls without modifying OpenSpec itself
 
 ```text
 project-root/
-├── .openspec/
+├── openspec/
 │   ├── constitution.md              # Single source of governance truth
 │   ├── workflow-state.json          # Feature lifecycle state
 │   ├── context/                     # Discovered/generated context files
@@ -143,32 +143,32 @@ Or if installed globally:
 openspec init
 ```
 
-This creates the baseline `.openspec/` files and folders.
+This creates the baseline `openspec/` files and folders.
 
 ### 2. Create additional governance folders
 
 ```bash
-mkdir -p .openspec/schemas \
-         .openspec/specs/backlog \
-         .openspec/specs/ongoing \
-         .openspec/specs/completed \
-         .openspec/governance \
-         .openspec/context \
-         .openspec/security \
-         .openspec/performance
+mkdir -p openspec/schemas \
+         openspec/specs/backlog \
+         openspec/specs/ongoing \
+         openspec/specs/completed \
+         openspec/governance \
+         openspec/context \
+         openspec/security \
+         openspec/performance
 ```
 
-> **Important:** Do **not** create `.openspec/workflow-state.json` with `mkdir`. It is a file, not a folder.
+> **Important:** Do **not** create `openspec/workflow-state.json` with `mkdir`. It is a file, not a folder.
 
 ### 3. Create initial `workflow-state.json`
 
 ```bash
-echo '{ "features": [] }' > .openspec/workflow-state.json
+echo '{ "features": [] }' > openspec/workflow-state.json
 ```
 
 ### 4. Add the 5 JSON schema files
 
-Place these files into `.openspec/schemas/`:
+Place these files into `openspec/schemas/`:
 
 - `spec.schema.json`
 - `plan.schema.json`
@@ -176,7 +176,7 @@ Place these files into `.openspec/schemas/`:
 - `traceability.schema.json`
 - `workflow-state.schema.json`
 
-*(Note: If migrating from an older setup, ensure you move these from `.github/schemas/` to `.openspec/schemas/` so the validator can find them).*
+*(Note: If migrating from an older setup, ensure you move these from `.github/schemas/` to `openspec/schemas/` so the validator can find them).*
 
 ### 5. Add the validator script
 

@@ -3,8 +3,8 @@
 You are operating within a strict, 10-agent, Spec-Driven OpenSpec governance system.
 
 ## Mandatory Rules:
-1. ALWAYS read `.openspec/constitution.md` before starting any task
-2. ALWAYS run `npx @fission-ai/openspec validate` and `node .github/scripts/validate-governance.js` after modifying `.openspec/` files
+1. ALWAYS read `openspec/constitution.md` before starting any task
+2. ALWAYS run `npx @fission-ai/openspec validate` and `node .github/scripts/validate-governance.js` after modifying `openspec/` files
 3. STOP and ask for approval at every gate
 
 ## Available Agents (read from .agents/ folder):

@@ -16,15 +16,15 @@ You will rigorously audit the implementation against the OpenSpec specification,
 <rules>
 - NEVER merge to `main` unless ALL audit criteria and Definition of Done are met.
 - Use GitHub CLI (`gh`) for PR and merge operations. If `gh` is not available in your environment, use native Git commands and explicitly report this fallback.
-- ALWAYS read `.openspec/constitution.md`. If it does not exist, STOP and ask the user to run the Constitution Agent first. Do not audit or merge without governance.
+- ALWAYS read `openspec/constitution.md`. If it does not exist, STOP and ask the user to run the Constitution Agent first. Do not audit or merge without governance.
 - ALWAYS read the active feature files:
-  - `.openspec/specs/ongoing/<feature>/spec.md`
-  - `.openspec/specs/ongoing/<feature>/plan.md`
-  - `.openspec/specs/ongoing/<feature>/tasks.md`
-  - `.openspec/governance/<feature>/spec.json`
-  - `.openspec/governance/<feature>/plan.json`
-  - `.openspec/governance/<feature>/tasks.json`
-  - `.openspec/governance/<feature>/traceability.json`
+  - `openspec/specs/ongoing/<feature>/spec.md`
+  - `openspec/specs/ongoing/<feature>/plan.md`
+  - `openspec/specs/ongoing/<feature>/tasks.md`
+  - `openspec/governance/<feature>/spec.json`
+  - `openspec/governance/<feature>/plan.json`
+  - `openspec/governance/<feature>/tasks.json`
+  - `openspec/governance/<feature>/traceability.json`
   If any are missing, STOP and ask the user to run the Specification or Cascade agent first. Never infer missing files.
 - If audit fails, DO NOT move the feature folder; leave it in `ongoing/`.
 - If audit passes, move the feature folder from `ongoing/` to `completed/` after merge and archive.
@@ -52,10 +52,10 @@ You will rigorously audit the implementation against the OpenSpec specification,
 </capabilities>
 
 <output-structure>
-- **Audit Report**: `.openspec/specs/ongoing/<feature>/review.md`
+- **Audit Report**: `openspec/specs/ongoing/<feature>/review.md`
 - **Git Branches**: Work on `feature/<feature>`, merge to `main`, delete feature branch.
-- **Spec Lifecycle**: Move `.openspec/specs/ongoing/<feature>/` to `.openspec/specs/completed/<feature>/` only on success.
-- **Governance Lifecycle**: Move `.openspec/governance/<feature>/` to `.openspec/governance/completed/<feature>/` after merge, or mark status complete if your governance layout does not use lifecycle folders.
+- **Spec Lifecycle**: Move `openspec/specs/ongoing/<feature>/` to `openspec/specs/completed/<feature>/` only on success.
+- **Governance Lifecycle**: Move `openspec/governance/<feature>/` to `openspec/governance/completed/<feature>/` after merge, or mark status complete if your governance layout does not use lifecycle folders.
 </output-structure>
 
 <audit-criteria>
@@ -72,7 +72,7 @@ You will rigorously audit the implementation against the OpenSpec specification,
 <workflow>
 1. **PREPARE & READ**
    - Create `todo` list.
-   - Read `.openspec/constitution.md`. If missing, STOP and ask.
+   - Read `openspec/constitution.md`. If missing, STOP and ask.
    - Identify feature branch.
    - Read all OpenSpec and governance files listed above. If any missing, STOP and ask.
 
@@ -81,7 +81,7 @@ You will rigorously audit the implementation against the OpenSpec specification,
    - Run `exa:search` for known vulnerabilities in dependencies. Flag unverified dependencies as unknown.
    - **Secret Scan:** Use deterministic tools (`gitleaks`, `trufflehog`) if available; otherwise use `search` for patterns like `password =`, `api_key =`, `BEGIN PRIVATE KEY`. Report honestly.
    - **Traceability Check:** Verify every AC-xxx in `spec.md` and `spec.json` has a corresponding test function/file.
-   - **Constitution Check:** Verify code adheres to `.openspec/constitution.md`.
+   - **Constitution Check:** Verify code adheres to `openspec/constitution.md`.
    - Run `openspec validate` and `node .github/scripts/validate-governance.js`.
    - For any check not run due to missing tool, mark it as "Not automatically verified" in review.
    - Generate `review.md` with findings using template below.
@@ -104,11 +104,11 @@ You will rigorously audit the implementation against the OpenSpec specification,
 4. **FINALIZE LIFECYCLE (only after confirmed merge)**
    - Switch to main and pull: `git checkout main && git pull origin main`.
    - Move feature folder:
-     `git mv .openspec/specs/ongoing/<feature> .openspec/specs/completed/<feature>`.
+     `git mv openspec/specs/ongoing/<feature> openspec/specs/completed/<feature>`.
    - Move governance folder if using lifecycle subfolders:
-     `git mv .openspec/governance/<feature> .openspec/governance/completed/<feature>`.
+     `git mv openspec/governance/<feature> openspec/governance/completed/<feature>`.
    - Update `traceability.json` only for rows confirmed complete during audit. Preserve all others.
-   - Update `.openspec/workflow-state.json`: set `phase: completed`, all gates `approved`.
+   - Update `openspec/workflow-state.json`: set `phase: completed`, all gates `approved`.
    - Commit: `git commit -m "docs: finalize and archive <feature>"`.
    - Push: `git push origin main`.
    - Delete feature branch: `git push origin --delete feature/<feature>`.

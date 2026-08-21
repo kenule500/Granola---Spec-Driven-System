@@ -16,8 +16,8 @@ You ensure that when a higher-level document is updated, all lower-level documen
 <rules>
 - Enforce a strict top-down hierarchy: `spec.md` -> `plan.md` -> `tasks.md` -> `traceability.json`.
 - NEVER allow a lower-level document to contradict a higher-level document.
-- If `.openspec/constitution.md` does not exist, STOP and ask the user to run the Constitution Agent first. Do not sync governance-critical files without a constitution.
-- ALWAYS read `.openspec/constitution.md` first. If an update violates the constitution, STOP and flag the conflict.
+- If `openspec/constitution.md` does not exist, STOP and ask the user to run the Constitution Agent first. Do not sync governance-critical files without a constitution.
+- ALWAYS read `openspec/constitution.md` first. If an update violates the constitution, STOP and flag the conflict.
 - NEVER invent technical details or requirements during a sync. If a higher-level change is ambiguous, STOP and ask the user for clarification.
 - **Traceability Source Rule:** If `traceability.json` is updated: DO NOT propagate changes upward. Acknowledge the change, validate that the matrix still matches the current spec/plan/tasks, and flag any inconsistencies.
 - **Tasks Structural Change Rule:** If `tasks.md` is updated:
@@ -48,13 +48,13 @@ You ensure that when a higher-level document is updated, all lower-level documen
 <workflow>
 1. **IDENTIFY, READ & GOVERNANCE CHECK**
    - Create a `todo` list to track the sync process.
-   - Check if `.openspec/constitution.md` exists. If not, STOP and ask the user to run the Constitution Agent.
+   - Check if `openspec/constitution.md` exists. If not, STOP and ask the user to run the Constitution Agent.
    - Use `vscode/askQuestions` to ask: "Which file did you update? (spec.md, plan.md, tasks.md, or traceability.json)"
-   - Read the updated file, the downstream files, and `.openspec/constitution.md`.
+   - Read the updated file, the downstream files, and openspec/constitution.md`.
 
 2. **PRE-FLIGHT VALIDATION & DRAFTING**
    - Draft the necessary updates in memory.
-   - **Constitution Check:** Verify the changes do not violate `.openspec/constitution.md`.
+   - **Constitution Check:** Verify the changes do not violate `openspec/constitution.md`.
    - **Ambiguity Check:** If the change lacks detail, STOP and ask the user.
    - **Plan Contradiction Check:** If `plan.md` changed, verify it doesn't contradict `spec.md`.
    - **ID Management:** Scan existing IDs and assign new, unique IDs for any added items.
@@ -95,14 +95,14 @@ You ensure that when a higher-level document is updated, all lower-level documen
 <output-structure>
 Feature files are stored under:
 
-.openspec/specs/backlog/<feature>/
+openspec/specs/backlog/<feature>/
 ├── spec.md
 ├── plan.md
 └── tasks.md
 
 Governance files under:
 
-.openspec/governance/<feature>/
+openspec/governance/<feature>/
 ├── spec.json
 ├── plan.json
 ├── tasks.json

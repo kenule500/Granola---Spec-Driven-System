@@ -8,10 +8,10 @@ const path = require("path");
 const projectRoot = process.argv[2] ? path.resolve(process.argv[2]) : process.cwd();
 
 // Canonical OpenSpec governance locations
-const schemaDir = path.join(projectRoot, ".openspec", "schemas");
-const specsDir = path.join(projectRoot, ".openspec", "specs");
-const governanceDir = path.join(projectRoot, ".openspec", "governance");
-const statePath = path.join(projectRoot, ".openspec", "workflow-state.json");
+const schemaDir = path.join(projectRoot, "openspec", "schemas");
+const specsDir = path.join(projectRoot, "openspec", "specs");
+const governanceDir = path.join(projectRoot, "openspec", "governance");
+const statePath = path.join(projectRoot, "openspec", "workflow-state.json");
 
 const ajv = new Ajv({ allErrors: true });
 
@@ -81,7 +81,7 @@ for (const lifecycle of lifecycleFolders) {
 }
 
 if (featureNames.size === 0) {
-  console.log("⚠️  No feature directories found under .openspec/specs/backlog, ongoing, or completed.");
+  console.log("⚠️  No feature directories found under openspec/specs/backlog, ongoing, or completed.");
 } else {
   // 2. Validate governance JSON files for each feature
   for (const feature of featureNames) {
