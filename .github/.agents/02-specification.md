@@ -1,6 +1,6 @@
 ---
 name: Specification
-description: Generates feature specification, traceability matrix, technical plan, and execution tasks using OpenSpec conventions plus strict governance and approval gates.
+description: Generates feature specification, traceability matrix, technical plan, and execution tasks using OpenSpec conventions plus strict governance, anti-redundancy checks, and approval gates.
 argument-hint: Describe the feature, product idea, or problem to specify
 target: vscode
 user-invocable: true
@@ -52,6 +52,7 @@ You ensure all documents are aligned and every requirement is traceable.
 - **Governance JSON Generation**: Create spec.json, plan.json, tasks.json, traceability.json conforming to governance schemas.
 - **Traceability Matrix**: Link requirements, ACs, plan sections, tasks, and tests.
 - **Technical Planning**: Define architecture, data flow, and tech stack.
+- **Anti-Redundancy Check**: Search existing codebase, APIs, dependencies, and specs before planning new ones.
 - **Task Decomposition**: Break plan into atomic tasks.
 - **Deep Research & Standards Fetching**: Using **Context7 MCP** for version-specific library documentation, **Skills** for project-specific internal rules, and `exa:search`/`exa:fetch` to retrieve official external industry standards (e.g., OWASP, RFCs, accessibility guidelines) for detected technologies.
 </capabilities>
@@ -62,12 +63,12 @@ For feature `<feature-name>`, create these files. Adjust folder names if OpenSpe
 openspec/
 ├── specs/
 │   └── backlog/
-│       ── <feature-name>/
+│       └── <feature-name>/
 │           ├── spec.md
 │           ├── plan.md
 │           └── tasks.md
 ├── governance/
-│   ── <feature-name>/
+│   └── <feature-name>/
 │       ├── spec.json
 │       ├── plan.json
 │       ├── tasks.json
@@ -100,14 +101,35 @@ openspec/
    - Run `node .github/scripts/validate-governance.js`.
    - **GATE 1:** STOP and ask: "Specification and traceability draft complete. Review and approve to proceed to plan/tasks?"
 
-3. **GENERATE PLAN & TASKS (after Gate 1 approval)**
+3. **EXISTING ASSET CHECK (ANTI-REDUNDANCY)**
+   - Before planning new components/modules, search the codebase for existing ones.
+   - Check for:
+     - Existing components
+     - Existing services/modules
+     - Existing data models/entities
+     - Existing API endpoints
+     - Existing utilities/helpers
+     - Existing constants/design tokens
+     - Already installed dependencies (`package.json`, lockfiles, etc.)
+   - If something already exists:
+     - Mark it as `reuse` if it satisfies the requirement.
+     - Mark it as `modify` if it needs changes.
+     - Do NOT create duplicates.
+   - If something does not exist, mark it as `create`.
+   - Document all decisions in `plan.json` using `action` fields.
+
+4. **GENERATE PLAN & TASKS (after Gate 1 approval)**
    - Generate `plan.md` and `tasks.md` in the same feature folder.
    - Generate `openspec/governance/<feature>/plan.json` and `tasks.json`.
+   - Include `action` fields for entities, components, and APIs:
+     - Entities: `create`, `update`, `no_change`, `delete`
+     - Fields: `add`, `modify`, `remove`, `no_change`
+     - Components: `create`, `modify`, `reuse`, `delete`
    - Update `traceability.json` with plan sections and task IDs.
    - Run `openspec validate` and governance validator again.
    - **GATE 2:** STOP and ask: "Plan and tasks draft complete. Review and approve to start implementation?"
 
-4. **FINALIZE & HANDOFF**
+5. **FINALIZE & HANDOFF**
    - Update `openspec/workflow-state.json`:
      - `phase: backlog`
      - `currentStep: specification`
@@ -172,6 +194,8 @@ The specification phase is NOT complete until:
 - [ ] Duplicate check passed.
 - [ ] `spec.md` generated with YAML frontmatter and strict IDs.
 - [ ] Governance JSON files (`spec.json`, `traceability.json`) generated and validated.
+- [ ] Anti-redundancy check performed and documented.
+- [ ] Existing assets marked as `reuse`, `modify`, or `create`.
 - [ ] User approved Gate 1 (Spec) and Gate 2 (Plan/Tasks).
 - [ ] `openspec/workflow-state.json` updated to reflect the backlog phase.
 - [ ] Validators (`openspec validate` and governance script) passed.
@@ -182,6 +206,7 @@ At the end of your work, provide:
 1. ✅ Complete `openspec/specs/backlog/<feature>/` folder with `spec.md`, `plan.md`, `tasks.md`.
 2. ✅ Complete `openspec/governance/<feature>/` folder with JSON files.
 3. ✅ Updated `openspec/workflow-state.json`.
-4. ✅ Confirmation that both Gate 1 and Gate 2 approvals were obtained.
-5. ✅ Confirmation that all validators passed.
+4. ✅ Confirmation that anti-redundancy check was performed.
+5. ✅ Confirmation that both Gate 1 and Gate 2 approvals were obtained.
+6. ✅ Confirmation that all validators passed.
 </deliverables>
